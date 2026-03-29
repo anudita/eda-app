@@ -1,0 +1,65 @@
+[
+  {
+    "name": "count_listings_per_room_type",
+    "entity": "listings",
+    "expression": "room_type",
+    "aggregation": "count",
+    "description": "number of listings for each room type to understand accommodation distribution"
+  },
+  {
+    "name": "mean_price_across_neighbourhoods",
+    "entity": "listings",
+    "expression": "price",
+    "aggregation": "mean",
+    "description": "comparison of mean price across different neighbourhoods"
+  },
+  {
+    "name": "compare_price_review_ratings_superhost_vs_non_superhost",
+    "entity": "listings_summary",
+    "expression": "price, review_scores_rating",
+    "aggregation": "mean, mean",
+    "description": "comparison of average price and review ratings between superhost and non-superhost listings, grouped by host_is_superhost"
+  },
+  {
+    "name": "scatter_plot_reviews_vs_price",
+    "entity": "listings",
+    "expression": "number_of_reviews, price",
+    "aggregation": "mean, mean",
+    "description": "exploration of relationship between listing popularity and cost"
+  },
+  {
+    "name": "heatmap_avg_listing_price_by_month",
+    "entity": "listings_summary",
+    "expression": "price",
+    "aggregation": "mean",
+    "description": "revealing pricing patterns with average listing price across neighbourhood_cleansed groups"
+  },
+  {
+    "name": "heatmap_avg_availability_across_neighbourhoods",
+    "entity": "listings",
+    "expression": "availability_365",
+    "aggregation": "mean",
+    "description": "identification of neighbourhoods with highest and lowest listing availability"
+  },
+  {
+    "name": "rank_listings_by_annual_rental_income",
+    "entity": "listings",
+    "expression": "price * availability_365",
+    "aggregation": "sum",
+    "description": "ranking listings by estimated annual rental income"
+  },
+  {
+    "name": "distribution_minimum_nights_across_listings",
+    "entity": "listings",
+    "expression": "minimum_nights",
+    "aggregation": "mean",
+    "description": "distribution of minimum nights required across all listings"
+  },
+  {
+    "name": "number_listings_per_host",
+    "entity": "listings",
+    "expression": "host_id",
+    "aggregation": "count",
+    "description": "number of distinct listings per host"
+  }
+]

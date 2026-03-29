@@ -1,0 +1,721 @@
+{
+  "entities": [
+    {
+      "name": "calendar",
+      "table": "calendar",
+      "role": "fact or dimension",
+      "grain": "one row per ...",
+      "description": "what this table contains",
+      "attributes": [
+        {
+          "name": "listing_id",
+          "data_type": "integer",
+          "semantic_type": "id",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "what this column contains"
+        },
+        {
+          "name": "date",
+          "data_type": "string",
+          "semantic_type": "time",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "what this column contains"
+        },
+        {
+          "name": "available",
+          "data_type": "boolean",
+          "semantic_type": "boolean",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "what this column contains"
+        },
+        {
+          "name": "minimum_nights",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "what this column contains"
+        },
+        {
+          "name": "maximum_nights",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "what this column contains"
+        }
+      ]
+    },
+    {
+      "name": "listings_summary",
+      "table": "listings_summary",
+      "role": "fact or dimension",
+      "grain": "one row per ...",
+      "description": "what this table contains",
+      "attributes": [
+        {
+          "name": "id",
+          "data_type": "integer",
+          "semantic_type": "id",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "unique identifier for each listing"
+        },
+        {
+          "name": "name",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "name of the listing"
+        },
+        {
+          "name": "description",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "detailed description of the listing"
+        },
+        {
+          "name": "host_id",
+          "data_type": "integer",
+          "semantic_type": "id",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "unique identifier for each host"
+        },
+        {
+          "name": "host_name",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "name of the host"
+        },
+        {
+          "name": "host_since",
+          "data_type": "string",
+          "semantic_type": "time",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "date when the host joined"
+        },
+        {
+          "name": "host_response_time",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "response time of the host"
+        },
+        {
+          "name": "host_response_rate",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "response rate of the host"
+        },
+        {
+          "name": "host_acceptance_rate",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "acceptance rate of the host"
+        },
+        {
+          "name": "host_is_superhost",
+          "data_type": "string",
+          "semantic_type": "boolean",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "whether the host is a superhost"
+        },
+        {
+          "name": "host_listings_count",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "number of listings by the host"
+        },
+        {
+          "name": "host_has_profile_pic",
+          "data_type": "string",
+          "semantic_type": "boolean",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "whether the host has a profile picture"
+        },
+        {
+          "name": "host_identity_verified",
+          "data_type": "string",
+          "semantic_type": "boolean",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "whether the host identity is verified"
+        },
+        {
+          "name": "neighbourhood_cleansed",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "neighbourhood name"
+        },
+        {
+          "name": "latitude",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "latitude coordinate"
+        },
+        {
+          "name": "longitude",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "longitude coordinate"
+        },
+        {
+          "name": "property_type",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "type of property"
+        },
+        {
+          "name": "room_type",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "type of room"
+        },
+        {
+          "name": "accommodates",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "number of people the listing accommodates"
+        },
+        {
+          "name": "bathrooms_text",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "description of bathrooms"
+        },
+        {
+          "name": "bedrooms",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "number of bedrooms"
+        },
+        {
+          "name": "beds",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "number of beds"
+        },
+        {
+          "name": "price",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "price of the listing"
+        },
+        {
+          "name": "minimum_nights",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "minimum nights required for booking"
+        },
+        {
+          "name": "maximum_nights",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "maximum nights allowed for booking"
+        },
+        {
+          "name": "availability_30",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "availability in the next 30 days"
+        },
+        {
+          "name": "availability_60",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "availability in the next 60 days"
+        },
+        {
+          "name": "availability_90",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "availability in the next 90 days"
+        },
+        {
+          "name": "availability_365",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "availability in the next 365 days"
+        },
+        {
+          "name": "number_of_reviews",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "total number of reviews"
+        },
+        {
+          "name": "number_of_reviews_ltm",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "number of reviews in the last twelve months"
+        },
+        {
+          "name": "number_of_reviews_l30d",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "number of reviews in the last 30 days"
+        },
+        {
+          "name": "number_of_reviews_ly",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "number of reviews in the last year"
+        },
+        {
+          "name": "estimated_occupancy_l365d",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "estimated occupancy in the last 365 days"
+        },
+        {
+          "name": "estimated_revenue_l365d",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "estimated revenue in the last 365 days"
+        },
+        {
+          "name": "first_review",
+          "data_type": "string",
+          "semantic_type": "time",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "date of the first review"
+        },
+        {
+          "name": "last_review",
+          "data_type": "string",
+          "semantic_type": "time",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "date of the last review"
+        },
+        {
+          "name": "review_scores_rating",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "rating score based on reviews"
+        },
+        {
+          "name": "review_scores_accuracy",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "accuracy score based on reviews"
+        },
+        {
+          "name": "review_scores_cleanliness",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "cleanliness score based on reviews"
+        },
+        {
+          "name": "review_scores_checkin",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "check-in score based on reviews"
+        },
+        {
+          "name": "review_scores_communication",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "communication score based on reviews"
+        },
+        {
+          "name": "review_scores_location",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "location score based on reviews"
+        },
+        {
+          "name": "review_scores_value",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "value score based on reviews"
+        },
+        {
+          "name": "instant_bookable",
+          "data_type": "boolean",
+          "semantic_type": "boolean",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "whether instant booking is available"
+        },
+        {
+          "name": "calculated_host_listings_count",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "total listings by the host"
+        },
+        {
+          "name": "reviews_per_month",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "average number of reviews per month"
+        }
+      ]
+    },
+    {
+      "name": "listings",
+      "table": "listings",
+      "role": "fact or dimension",
+      "grain": "one row per ...",
+      "description": "what this table contains",
+      "attributes": [
+        {
+          "name": "id",
+          "data_type": "integer",
+          "semantic_type": "id",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "high cardinality identifier"
+        },
+        {
+          "name": "name",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "high cardinality descriptions"
+        },
+        {
+          "name": "host_id",
+          "data_type": "integer",
+          "semantic_type": "id",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "high cardinality identifier"
+        },
+        {
+          "name": "host_name",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "high cardinality descriptions"
+        },
+        {
+          "name": "neighbourhood",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "low cardinality strings for grouping"
+        },
+        {
+          "name": "latitude",
+          "data_type": "decimal",
+          "semantic_type": "decimal",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "longitude",
+          "data_type": "decimal",
+          "semantic_type": "decimal",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "room_type",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "low cardinality strings for grouping"
+        },
+        {
+          "name": "price",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "minimum_nights",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "number_of_reviews",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "last_review",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "high cardinality descriptions"
+        },
+        {
+          "name": "reviews_per_month",
+          "data_type": "decimal",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": true,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "calculated_host_listings_count",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "availability_365",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        },
+        {
+          "name": "number_of_reviews_ltm",
+          "data_type": "integer",
+          "semantic_type": "measure",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "numeric values to aggregate"
+        }
+      ]
+    },
+    {
+      "name": "neighbourhoods",
+      "table": "neighbourhoods",
+      "role": "dimension",
+      "grain": "one row per neighbourhood",
+      "description": "neighbourhood names",
+      "attributes": [
+        {
+          "name": "neighbourhood",
+          "data_type": "string",
+          "semantic_type": "category",
+          "cardinality": "high",
+          "nullable": false,
+          "description": "neighbourhood names"
+        }
+      ]
+    },
+    {
+      "name": "reviews_summary",
+      "table": "reviews_summary",
+      "role": "fact or dimension",
+      "grain": "one row per ...",
+      "description": "what this table contains",
+      "attributes": [
+        {
+          "name": "listing_id",
+          "data_type": "string",
+          "semantic_type": "id",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "what this column contains"
+        },
+        {
+          "name": "id",
+          "data_type": "decimal",
+          "semantic_type": "id",
+          "cardinality": "high",
+          "nullable": true,
+          "description": "what this column contains"
+        },
+        {
+          "name": "date",
+          "data_type": "string",
+          "semantic_type": "time",
+          "cardinality": "low",
+          "nullable": true,
+          "description": "what this column contains"
+        },
+        {
+          "name": "reviewer_id",
+          "data_type": "decimal",
+          "semantic_type": "id",
+          "cardinality": "high",
+          "nullable": true,
+          "description": "what this column contains"
+        },
+        {
+          "name": "reviewer_name",
+          "data_type": "decimal",
+          "semantic_type": "id",
+          "cardinality": "low",
+          "nullable": false,
+          "description": "what this column contains"
+        },
+        {
+          "name": "comments",
+          "data_type": "string",
+          "semantic_type": "text",
+          "cardinality": "high",
+          "nullable": true,
+          "description": "what this column contains"
+        }
+      ]
+    },
+    {
+      "name": "reviews",
+      "table": "reviews",
+      "role": "fact",
+      "grain": "one row per review",
+      "description": "contains information about reviews including listing_id and date",
+      "attributes": [
+        {
+          "name": "listing_id",
+          "data_type": "integer",
+          "semantic_type": "id",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "identifier for the listing"
+        },
+        {
+          "name": "date",
+          "data_type": "string",
+          "semantic_type": "time",
+          "cardinality": "medium",
+          "nullable": false,
+          "description": "date of the review"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "calendar",
+      "to": "listings_summary",
+      "type": "listing",
+      "cardinality": "1:N",
+      "join_key": "listing_id",
+      "target_key": "id",
+      "direction": "calendar \u2192 listings_summary"
+    },
+    {
+      "from": "listings_summary",
+      "to": "listings",
+      "type": "listing",
+      "cardinality": "1:1",
+      "join_key": "id",
+      "target_key": "id",
+      "direction": "listings_summary \u2192 listings"
+    },
+    {
+      "from": "listings",
+      "to": "neighbourhoods",
+      "type": "neighbourhood",
+      "cardinality": "1:1",
+      "join_key": "neighbourhood",
+      "target_key": "neighbourhood",
+      "direction": "listings \u2192 neighbourhoods"
+    },
+    {
+      "from": "reviews_summary",
+      "to": "listings",
+      "type": "listing",
+      "cardinality": "1:N",
+      "join_key": "listing_id",
+      "target_key": "id",
+      "direction": "reviews_summary \u2192 listings"
+    },
+    {
+      "from": "reviews",
+      "to": "listings",
+      "type": "listing",
+      "cardinality": "1:N",
+      "join_key": "listing_id",
+      "target_key": "id",
+      "direction": "reviews \u2192 listings"
+    }
+  ]
+}
